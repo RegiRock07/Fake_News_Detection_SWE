@@ -57,7 +57,9 @@ def train() -> Tuple[LogisticRegression, Dict[str, float]]:
         features, labels, test_size=0.2, random_state=42, stratify=labels
     )
 
-    model = LogisticRegression(max_iter=200)
+    # Use class_weight="balanced" to compensate for any class imbalance
+    # and make the classifier less biased toward the majority class.
+    model = LogisticRegression(max_iter=200, class_weight="balanced")
     model.fit(x_train, y_train)
 
     preds = model.predict(x_test)

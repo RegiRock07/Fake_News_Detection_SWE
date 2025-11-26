@@ -43,9 +43,9 @@ body {
 }
 
 .container {
-    max-width: 1200px;
+    max-width: 1400px;
     margin: 0 auto;
-    padding: 20px;
+    padding: 30px;
 }
 
 /* Header Styles */
@@ -53,8 +53,8 @@ body {
     background: var(--card-bg);
     backdrop-filter: blur(10px);
     border-radius: 15px;
-    padding: 20px 30px;
-    margin-bottom: 30px;
+    padding: 30px 40px;
+    margin-bottom: 40px;
     box-shadow: var(--shadow);
     display: flex;
     justify-content: space-between;
@@ -62,6 +62,11 @@ body {
     flex-wrap: wrap;
     border: 1px solid var(--border-color);
     transition: all 0.3s ease;
+}
+
+.header:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
 }
 
 .header-left {
@@ -72,9 +77,15 @@ body {
 
 .header h1 {
     color: var(--text-color);
-    font-size: 2rem;
+    font-size: 2.2rem;
     font-weight: 700;
     margin: 0;
+    transition: all 0.3s ease;
+}
+
+.header h1:hover {
+    transform: scale(1.02);
+    color: var(--primary-color);
 }
 
 .header h1 i {
@@ -89,6 +100,12 @@ body {
     font-size: 0.9rem;
     color: var(--text-color);
     opacity: 0.8;
+    transition: all 0.3s ease;
+}
+
+.status-indicator:hover {
+    opacity: 1;
+    transform: translateX(3px);
 }
 
 .status-dot {
@@ -144,9 +161,15 @@ body {
 }
 
 .btn-icon {
-    padding: 10px;
+    padding: 12px;
     border-radius: 50%;
     position: relative;
+    transition: all 0.3s ease;
+}
+
+.btn-icon:hover {
+    transform: scale(1.1) rotate(5deg);
+    background: rgba(102, 126, 234, 0.1);
 }
 
 .btn-outline {
@@ -220,14 +243,20 @@ body {
     background: var(--card-bg);
     backdrop-filter: blur(10px);
     border-radius: 20px;
-    padding: 40px;
+    padding: 50px;
     box-shadow: var(--shadow);
     border: 1px solid var(--border-color);
     display: grid;
     grid-template-columns: 2fr 1fr;
-    gap: 40px;
+    gap: 50px;
     align-items: center;
     animation: slideInDown 0.8s ease;
+    transition: all 0.3s ease;
+}
+
+.welcome-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
 }
 
 @keyframes slideInDown {
@@ -268,11 +297,26 @@ body {
     gap: 10px;
     color: var(--text-color);
     font-weight: 600;
+    padding: 12px 20px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.feature-item:hover {
+    background: rgba(102, 126, 234, 0.1);
+    transform: translateX(5px);
+    color: var(--primary-color);
 }
 
 .feature-item i {
     color: var(--primary-color);
     font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.feature-item:hover i {
+    transform: scale(1.2) rotate(5deg);
 }
 
 .welcome-stats {
@@ -283,10 +327,17 @@ body {
 
 .stat-item {
     text-align: center;
-    padding: 20px;
+    padding: 30px;
     background: var(--gradient);
     border-radius: 15px;
     color: white;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.stat-item:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
 .stat-number {
@@ -307,16 +358,17 @@ body {
     background: var(--card-bg);
     backdrop-filter: blur(10px);
     border-radius: 15px;
-    padding: 30px;
-    margin-bottom: 30px;
+    padding: 40px;
+    margin-bottom: 40px;
     box-shadow: var(--shadow);
     border: 1px solid var(--border-color);
     transition: all 0.3s ease;
 }
 
 .card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+    border-color: var(--primary-color);
 }
 
 .card-header {
@@ -329,10 +381,24 @@ body {
 .card h2 {
     color: var(--text-color);
     margin: 0;
-    font-size: 1.5rem;
+    font-size: 1.7rem;
     display: flex;
     align-items: center;
     gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.card h2:hover {
+    color: var(--primary-color);
+    transform: translateX(5px);
+}
+
+.card h2 i {
+    transition: all 0.3s ease;
+}
+
+.card h2:hover i {
+    transform: scale(1.2) rotate(10deg);
 }
 
 .card-actions {
@@ -354,23 +420,26 @@ body {
 .tab {
     background: none;
     border: none;
-    padding: 15px 25px;
+    padding: 18px 30px;
     cursor: pointer;
     font-size: 16px;
     font-weight: 600;
     color: #6c757d;
     border-bottom: 3px solid transparent;
     transition: all 0.3s ease;
+    border-radius: 8px 8px 0 0;
 }
 
 .tab.active {
     color: #667eea;
     border-bottom-color: #667eea;
+    background: rgba(102, 126, 234, 0.05);
 }
 
 .tab:hover {
     color: #667eea;
     background: rgba(102, 126, 234, 0.1);
+    transform: translateY(-2px);
 }
 
 .tab-panel {
@@ -388,31 +457,45 @@ body {
 
 .form-group label {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
     font-weight: 600;
     color: #2c3e50;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-group:hover label {
+    color: var(--primary-color);
 }
 
 .form-group input,
 .form-group textarea {
     width: 100%;
-    padding: 12px 16px;
+    padding: 15px 20px;
     border: 2px solid #e9ecef;
     border-radius: 8px;
-    font-size: 14px;
-    transition: border-color 0.3s ease;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.form-group input:hover,
+.form-group textarea:hover {
+    border-color: #667eea;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
     outline: none;
     border-color: #667eea;
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+    transform: translateY(-2px);
 }
 
 .form-group textarea {
     resize: vertical;
-    min-height: 120px;
+    min-height: 150px;
 }
 
 /* File Upload Styles */
@@ -435,7 +518,7 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 40px 20px;
+    padding: 50px 30px;
     border: 2px dashed #667eea;
     border-radius: 8px;
     background: rgba(102, 126, 234, 0.05);
@@ -445,14 +528,21 @@ body {
 }
 
 .file-upload-label:hover {
-    background: rgba(102, 126, 234, 0.1);
+    background: rgba(102, 126, 234, 0.15);
     border-color: #5a67d8;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
+}
+
+.file-upload-label:hover i {
+    transform: scale(1.2) rotate(5deg);
 }
 
 .file-upload-label i {
-    font-size: 2rem;
+    font-size: 2.5rem;
     color: #667eea;
-    margin-bottom: 10px;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
 }
 
 .file-info {
@@ -482,19 +572,31 @@ body {
 
 .prediction-result {
     text-align: center;
-    padding: 30px;
-    margin-bottom: 30px;
+    padding: 40px;
+    margin-bottom: 40px;
+    transition: all 0.3s ease;
+}
+
+.prediction-result:hover {
+    transform: scale(1.02);
 }
 
 .prediction-badge {
     display: inline-block;
-    padding: 15px 30px;
+    padding: 18px 40px;
     border-radius: 50px;
-    font-size: 1.2rem;
+    font-size: 1.3rem;
     font-weight: 700;
-    margin-bottom: 15px;
+    margin-bottom: 20px;
     text-transform: uppercase;
     letter-spacing: 1px;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.prediction-badge:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
 }
 
 .prediction-badge.fake {
@@ -542,10 +644,17 @@ body {
 /* Feedback Section */
 .feedback-section {
     text-align: center;
-    padding: 20px;
+    padding: 30px;
     background: #f8f9fa;
     border-radius: 10px;
-    margin-top: 20px;
+    margin-top: 30px;
+    transition: all 0.3s ease;
+}
+
+.feedback-section:hover {
+    background: rgba(248, 249, 250, 0.9);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 }
 
 .feedback-section h3 {
@@ -570,17 +679,25 @@ body {
 
 .feedback-correction select {
     width: 100%;
-    padding: 10px 14px;
+    padding: 12px 16px;
     border: 2px solid #e9ecef;
     border-radius: 8px;
-    font-size: 14px;
-    transition: border-color 0.3s ease;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.feedback-correction select:hover {
+    border-color: #667eea;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
 }
 
 .feedback-correction select:focus {
     outline: none;
     border-color: #667eea;
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+    transform: translateY(-2px);
 }
 
 .feedback-status {
@@ -608,22 +725,29 @@ body {
 .metric-card {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
-    padding: 25px;
+    padding: 30px;
     border-radius: 15px;
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 25px;
     box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
-    transition: transform 0.3s ease;
+    transition: all 0.3s ease;
+    cursor: default;
 }
 
 .metric-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+}
+
+.metric-card:hover .metric-icon {
+    transform: scale(1.2) rotate(10deg);
 }
 
 .metric-icon {
     font-size: 2.5rem;
     opacity: 0.8;
+    transition: all 0.3s ease;
 }
 
 .metric-content h3 {
@@ -654,14 +778,23 @@ body {
 }
 
 .activity-item {
-    padding: 15px;
+    padding: 18px;
     border-left: 4px solid #667eea;
     background: #f8f9fa;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     border-radius: 0 8px 8px 0;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.activity-item:hover {
+    transform: translateX(5px);
+    background: rgba(102, 126, 234, 0.1);
+    border-left-width: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .activity-time {
@@ -687,9 +820,14 @@ body {
     background: white;
     border-radius: 15px;
     width: 90%;
-    max-width: 400px;
+    max-width: 500px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
     animation: modalSlideIn 0.3s ease;
+    transition: all 0.3s ease;
+}
+
+.modal-content:hover {
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
 }
 
 @keyframes modalSlideIn {
@@ -704,7 +842,7 @@ body {
 }
 
 .modal-header {
-    padding: 20px 30px;
+    padding: 25px 35px;
     border-bottom: 1px solid #e9ecef;
     display: flex;
     justify-content: space-between;
@@ -723,8 +861,8 @@ body {
     cursor: pointer;
     color: #6c757d;
     padding: 0;
-    width: 30px;
-    height: 30px;
+    width: 35px;
+    height: 35px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -735,10 +873,11 @@ body {
 .close-btn:hover {
     background: #f8f9fa;
     color: #dc3545;
+    transform: rotate(90deg) scale(1.1);
 }
 
 .modal-body {
-    padding: 30px;
+    padding: 35px;
 }
 
 /* Loading Overlay */
@@ -915,6 +1054,8 @@ body {
 
 .notification-item:hover {
     background: var(--light-color);
+    transform: translateX(5px);
+    border-left: 4px solid var(--primary-color);
 }
 
 .notification-item:last-child {
@@ -980,15 +1121,22 @@ body {
 .toast {
     background: var(--card-bg);
     border-radius: 10px;
-    padding: 15px 20px;
+    padding: 18px 24px;
     box-shadow: var(--shadow);
     border-left: 4px solid var(--primary-color);
     display: flex;
     align-items: center;
     gap: 12px;
-    min-width: 300px;
+    min-width: 320px;
     animation: slideInRight 0.3s ease;
     position: relative;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.toast:hover {
+    transform: translateX(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
 }
 
 .toast.success {
@@ -1054,10 +1202,19 @@ body {
 /* Help Modal Styles */
 .help-section {
     margin-bottom: 25px;
-    padding: 20px;
+    padding: 25px;
     background: var(--light-color);
     border-radius: 10px;
     border-left: 4px solid var(--primary-color);
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.help-section:hover {
+    transform: translateX(5px);
+    border-left-width: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background: rgba(248, 249, 250, 0.9);
 }
 
 .help-section h3 {
@@ -1066,10 +1223,20 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.help-section:hover h3 {
+    color: var(--primary-color);
 }
 
 .help-section h3 i {
     color: var(--primary-color);
+    transition: all 0.3s ease;
+}
+
+.help-section:hover h3 i {
+    transform: scale(1.2) rotate(10deg);
 }
 
 .help-section p {

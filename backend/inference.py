@@ -48,8 +48,27 @@ def predict(text: str) -> Tuple[str, float]:
     cleaned = clean_text(text)
     vector = _VECTORIZER.transform([cleaned])
     proba = _MODEL.predict_proba(vector)[0]
-    idx = int(np.argmax(proba))
-    label = _MODEL.classes_[idx]
-    confidence = float(proba[idx])
+    classes = list(_MODEL.classes_)
+
+    # Find indices for the explicit "Fake" and "Real" classes
+    fake_idx = classes.index("Fake") if "Fake" in classes else int(np.argmax(proba))
+    real_idx = classes.index("Real") if "Real" in classes else int(np.argmax(proba))
+
+    fake_proba = float(proba[fake_idx])
+    real_proba = float(proba[real_idx])
+
+    # Be conservative about calling something "Fake":
+    # - require high probability
+    # - and a clear margin over the "Real" probability
+    FAKE_THRESHOLD = 0.7
+    MARGIN = 0.15
+
+    if fake_proba >= FAKE_THRESHOLD and (fake_proba - real_proba) >= MARGIN:
+        label = "Fake"
+        confidence = fake_proba
+    else:
+        label = "Real"
+        confidence = real_proba
+
     return label, confidence
 
