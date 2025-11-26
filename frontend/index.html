@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Detection System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1><i class="fas fa-newspaper"></i> Fake News Detection System</h1>
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span class="status-text">System Online</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="themeToggle" class="btn btn-icon" title="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="notificationsBtn" class="btn btn-icon" title="Notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge" id="notificationCount">0</span>
+                </button>
+                <button id="adminLoginBtn" class="btn btn-secondary">
+                    <i class="fas fa-user-shield"></i> Admin Login
+                </button>
+                <button id="dashboardBtn" class="btn btn-primary" style="display: none;">
+                    <i class="fas fa-chart-bar"></i> Dashboard
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <div class="welcome-card">
+                    <div class="welcome-content">
+                        <h2>Welcome to AI-Powered Fake News Detection</h2>
+                        <p>Our advanced machine learning system analyzes news articles to determine their authenticity with high accuracy.</p>
+                        <div class="feature-highlights">
+                            <div class="feature-item">
+                                <i class="fas fa-brain"></i>
+                                <span>AI-Powered Analysis</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>High Accuracy</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Instant Results</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="welcome-stats">
+                        <div class="stat-item">
+                            <div class="stat-number" id="totalAnalyzed">0</div>
+                            <div class="stat-label">Articles Analyzed</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="accuracyRate">85.2%</div>
+                            <div class="stat-label">Accuracy Rate</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- News Input Section -->
+            <section class="input-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-edit"></i> News Analysis</h2>
+                        <div class="card-actions">
+                            <button id="clearBtn" class="btn btn-outline" title="Clear All">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                            <button id="helpBtn" class="btn btn-outline" title="Help">
+                                <i class="fas fa-question-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Text Input Tab -->
+                    <div class="tab-container">
+                        <div class="tabs">
+                            <button class="tab active" data-tab="text">Text Input</button>
+                            <button class="tab" data-tab="file">File Upload</button>
+                        </div>
+                        
+                        <!-- Text Input Panel -->
+                        <div id="text-panel" class="tab-panel active">
+                            <div class="form-group">
+                                <label for="newsText">Enter News Article:</label>
+                                <textarea 
+                                    id="newsText" 
+                                    placeholder="Paste your news article here..."
+                                    rows="8"
+                                ></textarea>
+                            </div>
+                            <button id="analyzeTextBtn" class="btn btn-primary">
+                                <i class="fas fa-search"></i> Analyze News
+                            </button>
+                        </div>
+                        
+                        <!-- File Upload Panel -->
+                        <div id="file-panel" class="tab-panel">
+                            <div class="form-group">
+                                <label for="fileInput">Upload File (.txt or .csv):</label>
+                                <div class="file-upload">
+                                    <input type="file" id="fileInput" accept=".txt,.csv">
+                                    <label for="fileInput" class="file-upload-label">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        Choose File or Drag & Drop
+                                    </label>
+                                </div>
+                                <div id="fileInfo" class="file-info"></div>
+                            </div>
+                            <button id="analyzeFileBtn" class="btn btn-primary" disabled>
+                                <i class="fas fa-upload"></i> Analyze File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section" style="display: none;">
+                <div class="card">
+                    <h2><i class="fas fa-chart-line"></i> Analysis Results</h2>
+                    <div id="predictionResult" class="prediction-result">
+                        <!-- Results will be displayed here -->
+                    </div>
+                    
+                    <!-- Feedback Section -->
+                    <div class="feedback-section">
+                        <h3>Was this prediction correct?</h3>
+                        <div class="feedback-buttons">
+                            <button id="correctBtn" class="btn btn-success">
+                                <i class="fas fa-check"></i> Correct
+                            </button>
+                            <button id="incorrectBtn" class="btn btn-danger">
+                                <i class="fas fa-times"></i> Incorrect
+                            </button>
+                        </div>
+                        <div id="feedbackCorrection" class="feedback-correction hidden">
+                            <label for="actualLabel">Select the actual label:</label>
+                            <select id="actualLabel">
+                                <option value="">-- Choose label --</option>
+                                <option value="Real">Real</option>
+                                <option value="Fake">Fake</option>
+                            </select>
+                            <button id="submitFeedbackBtn" class="btn btn-primary btn-sm">
+                                Submit Feedback
+                            </button>
+                        </div>
+                        <p id="feedbackStatus" class="feedback-status"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dashboard Section -->
+            <section id="dashboardSection" class="dashboard-section" style="display: none;">
+                <div class="card">
+                    <h2><i class="fas fa-tachometer-alt"></i> Admin Dashboard</h2>
+                    <div class="dashboard-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <div class="metric-content">
+                                <h3>Model Accuracy</h3>
+                                <div class="metric-value" id="accuracyValue">85.2%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="metric-content">
+                                <h3>Total Predictions</h3>
+                                <div class="metric-value" id="totalPredictions">1,247</div>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-thumbs-up"></i>
+                            </div>
+                            <div class="metric-content">
+                                <h3>Positive Feedback</h3>
+                                <div class="metric-value" id="positiveFeedback">89%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-thumbs-down"></i>
+                            </div>
+                            <div class="metric-content">
+                                <h3>Negative Feedback</h3>
+                                <div class="metric-value" id="negativeFeedback">11%</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="recent-activity">
+                        <h3>Recent Activity</h3>
+                        <div id="recentActivity" class="activity-list">
+                            <!-- Recent activity will be displayed here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+            <div class="loading-spinner">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Analyzing news...</p>
+            </div>
+        </div>
+
+        <!-- Notifications Panel -->
+        <div id="notificationsPanel" class="notifications-panel" style="display: none;">
+            <div class="notifications-header">
+                <h3>Notifications</h3>
+                <button id="clearNotifications" class="btn btn-sm">Clear All</button>
+            </div>
+            <div id="notificationsList" class="notifications-list">
+                <!-- Notifications will be added here -->
+            </div>
+        </div>
+
+        <!-- Help Modal -->
+        <div id="helpModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-question-circle"></i> Help & Tips</h2>
+                    <button class="close-btn" id="closeHelpModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="help-section">
+                        <h3><i class="fas fa-edit"></i> Text Analysis</h3>
+                        <p>Paste or type your news article in the text area. The system will analyze the content for authenticity indicators.</p>
+                    </div>
+                    <div class="help-section">
+                        <h3><i class="fas fa-upload"></i> File Upload</h3>
+                        <p>Upload .txt or .csv files containing multiple news articles for batch analysis.</p>
+                    </div>
+                    <div class="help-section">
+                        <h3><i class="fas fa-chart-line"></i> Understanding Results</h3>
+                        <p>Results show "Fake" or "Real" with a confidence percentage. Higher confidence means more reliable predictions.</p>
+                    </div>
+                    <div class="help-section">
+                        <h3><i class="fas fa-thumbs-up"></i> Feedback</h3>
+                        <p>Your feedback helps improve the system. Click "Correct" or "Incorrect" after each prediction.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Login Modal -->
+        <div id="adminModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Admin Login</h2>
+                    <button class="close-btn" id="closeModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="adminLoginForm">
+                        <div class="form-group">
+                            <label for="adminUsername">Username:</label>
+                            <input type="text" id="adminUsername" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="adminPassword">Password:</label>
+                            <input type="password" id="adminPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toastContainer" class="toast-container"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
